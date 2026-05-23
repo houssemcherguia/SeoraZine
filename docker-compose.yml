@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  web:
+    build:
+      context: .
+      target: runner
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SITE_URL=http://localhost:3000
+    restart: unless-stopped
+
+  # Firebase emulator for local Firestore testing
+  firebase-emulator:
+    image: andreysenov/firebase-tools
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: firebase emulators:start --only firestore
+    ports:
+      - "8080:8080"   # Firestore
+      - "4000:4000"   # Emulator UI
+    environment:
+      - FIRESTORE_EMULATOR_HOST=localhost:8080

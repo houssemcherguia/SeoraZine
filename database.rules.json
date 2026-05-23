@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "leaderboard": {
+      "$gameId": {
+        ".read":  true,
+        ".write": "auth != null",
+        "$entryId": {
+          ".validate": "newData.hasChildren(['score','playerName','timestamp'])
+            && newData.child('score').isNumber()
+            && newData.child('score').val() > 0
+            && newData.child('score').val() < 99999999
+            && newData.child('playerName').isString()
+            && newData.child('playerName').val().length <= 20
+            && newData.child('timestamp').isNumber()"
+        }
+      }
+    },
+    "$other": { ".read": false, ".write": false }
+  }
+}

@@ -1,0 +1,43 @@
+project_id = "ggmzonqlohbypgyubmif"
+
+[api]
+port             = 54321
+schemas          = ["public", "storage"]
+extra_search_path = ["public", "extensions"]
+max_rows         = 1000
+
+[db]
+port          = 54322
+major_version = 15
+
+[studio]
+port = 54323
+
+[auth]
+site_url              = "https://global-ai-platforms.web.app"
+additional_redirect_urls = [
+  "https://global-ai-platforms.web.app",
+  "https://ggmzonqlohbypgyubmif.supabase.co"
+]
+jwt_expiry    = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup         = true
+double_confirm_changes = true
+enable_confirmations  = false
+
+[storage]
+file_size_limit = "10MiB"
+
+[functions.score-submit]
+verify_jwt = false
+
+[functions.leaderboard]
+verify_jwt = false
+
+[functions.platform-stats]
+verify_jwt = false
+
+[functions.ai-notify]
+verify_jwt = false

@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;900&display=swap');
+
+/* ─── CSS Variables ─────────────────────────────────── */
+:root {
+  --font-game:    'Orbitron', monospace;
+  --font-ui:      'Inter', sans-serif;
+  --font-arabic:  'Cairo', sans-serif;
+  --bg-primary:   #0a0a1a;
+  --accent-blue:  #00d4ff;
+  --accent-purple:#9b5de5;
+  --accent-pink:  #f15bb5;
+  --accent-orange:#fb5607;
+  --accent-yellow:#fee440;
+}
+
+/* ─── Base Reset ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+body {
+  background:  var(--bg-primary);
+  color:       #ffffff;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── RTL Support ───────────────────────────────────── */
+[dir="rtl"] {
+  font-family: var(--font-arabic), var(--font-ui);
+}
+[dir="rtl"] .font-game {
+  font-family: var(--font-arabic), var(--font-game);
+  letter-spacing: 0;
+}
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .text-start { text-align: right; }
+[dir="rtl"] .text-end   { text-align: left; }
+
+/* RTL margin/padding helpers */
+[dir="rtl"] .ltr-only  { display: none; }
+[dir="ltr"] .rtl-only  { display: none; }
+
+/* ─── Arabic Font Class ─────────────────────────────── */
+.font-arabic { font-family: var(--font-arabic); }
+
+/* ─── Glow Effects ──────────────────────────────────── */
+.glow-blue   { text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff; }
+.glow-purple { text-shadow: 0 0 10px #9b5de5, 0 0 20px #9b5de5; }
+.glow-orange { text-shadow: 0 0 10px #fb5607, 0 0 20px #fb5607; }
+.glow-pink   { text-shadow: 0 0 10px #f15bb5, 0 0 20px #f15bb5; }
+.glow-yellow { text-shadow: 0 0 10px #fee440, 0 0 20px #fee440; }
+
+/* ─── Cyber Grid Background ─────────────────────────── */
+.cyber-bg {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ─── Animated Gradient Border ──────────────────────── */
+.gradient-border { position: relative; border-radius: 12px; }
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00d4ff, #9b5de5, #f15bb5, #fb5607);
+  background-size: 300% 300%;
+  animation: gradient-shift 4s ease infinite;
+  z-index: -1;
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Game Canvas ───────────────────────────────────── */
+.game-canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas { outline: none; display: block; }
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0a1a; }
+::-webkit-scrollbar-thumb { background: #3d4de8; border-radius: 3px; }
+
+/* ─── RTL Scrollbar ─────────────────────────────────── */
+[dir="rtl"] ::-webkit-scrollbar { right: auto; left: 0; }
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection { background: #00d4ff33; color: #fff; }
+
+/* ─── Focus outline (accessibility) ────────────────── */
+:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Print — hide everything ───────────────────────── */
+@media print { body { display: none; } }
