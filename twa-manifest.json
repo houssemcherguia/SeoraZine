@@ -1,0 +1,34 @@
+{
+  "packageId": "app.seozan.games",
+  "host": "global-ai-platforms.web.app",
+  "name": "Seozan — 3D Games",
+  "launcherName": "Seozan",
+  "display": "standalone",
+  "themeColor": "#00d4ff",
+  "navigationColor": "#0a0a1a",
+  "backgroundColor": "#0a0a1a",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://global-ai-platforms.web.app/icon-512.png",
+  "maskableIconUrl": "https://global-ai-platforms.web.app/icon-512.png",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "seozan"
+  },
+  "splashScreenFadeOutDuration": 300,
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://global-ai-platforms.web.app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": { "enabled": false },
+    "playBilling": { "enabled": false }
+  },
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fingerprints": [],
+  "serviceAccountJsonFile": ""
+}
